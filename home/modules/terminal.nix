@@ -27,6 +27,7 @@
     libzint
     claude-code
     codex
+    antigravity-cli
 
     # --- python ---
     gdown
