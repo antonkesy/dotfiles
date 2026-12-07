@@ -18,6 +18,7 @@ $PACKAGES = @(
 	'Alacritty.Alacritty',
 	'Microsoft.VisualStudioCode',
 	'OpenJS.NodeJS.LTS',
+	'Microsoft.DotNet.SDK.10',
 	'MediaArea.MediaInfo.GUI',
 	'GlavSoft.TightVNC'
 )
