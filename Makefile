@@ -1,13 +1,13 @@
 .PHONY: help home arch wsl lint test clean use-ssh use-https
 
 help:
-	@echo "  home    - build and activate home (home/)"
-	@echo "  arch    - system half of an Arch machine (system/Arch)"
-	@echo "  wsl     - system half of Ubuntu on WSL2, then switch (system/Ubuntu-26.04-WSL2)"
-	@echo "  lint    - every pre-commit hook on every file"
-	@echo "  test    - Arch playbook dry run in a container (docker)"
-	@echo "  clean   - build outputs, nix garbage, AUR builds"
-	@echo "  use-ssh - origin remote (and submodules) from https to ssh (github.com/antonkesy/*)"
+	@echo "  home      - build and activate home (home/)"
+	@echo "  arch      - system half of an Arch machine (system/Arch)"
+	@echo "  wsl       - system half of Ubuntu on WSL2, then switch (system/Ubuntu-26.04-WSL2)"
+	@echo "  lint      - every pre-commit hook on every file"
+	@echo "  test      - Arch playbook dry run in a container (docker)"
+	@echo "  clean     - build outputs, nix garbage, AUR builds"
+	@echo "  use-ssh   - origin remote (and submodules) from https to ssh (github.com/antonkesy/*)"
 	@echo "  use-https - origin remote (and submodules) from ssh to https (github.com/antonkesy/*)"
 	@echo "More: make -C home help, make -C system/Arch help"
 
@@ -30,34 +30,26 @@ clean:
 	$(MAKE) -C home clean
 	$(MAKE) -C system/Arch clean
 
-# https -> ssh for github.com/antonkesy/*, here and in every submodule.
-define use_ssh
+HTTPS := https://github.com/
+SSH := git@github.com:
+
+# Rewrite origin from prefix $(1) to prefix $(2) for github.com/antonkesy/*;
+# $(3) names the target scheme. Run here and in every submodule.
+define switch_remote
 url=$$(git remote get-url origin 2>/dev/null) || exit 0; \
 case "$$url" in \
-https://github.com/antonkesy/*) \
-	repo=$${url#https://github.com/}; repo=$${repo%.git}; new=git@github.com:$$repo.git; \
+$(1)antonkesy/*) \
+	repo=$${url#$(1)}; repo=$${repo%.git}; new=$(2)$$repo.git; \
 	git remote set-url origin "$$new"; echo "$$PWD: origin -> $$new" ;; \
-git@github.com:antonkesy/*) echo "$$PWD: origin already uses SSH" ;; \
+$(2)antonkesy/*) echo "$$PWD: origin already uses $(3)" ;; \
 *) echo "$$PWD: origin is not an antonkesy/* GitHub URL: $$url" ;; \
 esac
 endef
 
 use-ssh:
-	@$(use_ssh)
-	@git submodule foreach --recursive --quiet '$(use_ssh)'
-
-# ssh -> https for github.com/antonkesy/*, here and in every submodule.
-define use_https
-url=$$(git remote get-url origin 2>/dev/null) || exit 0; \
-case "$$url" in \
-git@github.com:antonkesy/*) \
-	repo=$${url#git@github.com:}; repo=$${repo%.git}; new=https://github.com/$$repo.git; \
-	git remote set-url origin "$$new"; echo "$$PWD: origin -> $$new" ;; \
-https://github.com/antonkesy/*) echo "$$PWD: origin already uses HTTPS" ;; \
-*) echo "$$PWD: origin is not an antonkesy/* GitHub URL: $$url" ;; \
-esac
-endef
+	@$(call switch_remote,$(HTTPS),$(SSH),SSH)
+	@git submodule foreach --recursive --quiet '$(call switch_remote,$(HTTPS),$(SSH),SSH)'
 
 use-https:
-	@$(use_https)
-	@git submodule foreach --recursive --quiet '$(use_https)'
+	@$(call switch_remote,$(SSH),$(HTTPS),HTTPS)
+	@git submodule foreach --recursive --quiet '$(call switch_remote,$(SSH),$(HTTPS),HTTPS)'
