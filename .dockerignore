@@ -6,4 +6,6 @@ result
 result-*
 system/Arch/build
 system/Arch/ansible/.ansible
+system/SteamOS-*
+system/Ubuntu-*
 system/Windows-11-*
