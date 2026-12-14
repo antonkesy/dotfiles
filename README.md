@@ -51,7 +51,7 @@ curl -fsSL https://raw.githubusercontent.com/antonkesy/dotfiles/main/system/Arch
 ```
 
 Copy `~/.ssh` over and import the gpg key; the first `git push` / signed commit
-asks for each passphrase once, see *Keys*.
+asks for each passphrase once, see [docs/keys.md](docs/keys.md).
 
 `tailscaled` is enabled by ansible; join the tailnet once:
 
@@ -115,48 +115,25 @@ passwd
 
 ## Targets
 
-| target         | what it does                                             |
-| -------------- | -------------------------------------------------------- |
-| `make home`    | build + activate `homeConfigurations.ak`                 |
-| `make arch`    | system half of an Arch machine (ansible, every role)     |
-| `make wsl`     | system half of Ubuntu on WSL2, then switch (re-runnable) |
-| `make lint`    | every pre-commit hook on every file                      |
-| `make test`    | Arch playbook dry run in a container (docker)            |
-| `make clean`   | build outputs, user-level nix garbage, AUR builds        |
-| `make use-ssh` | switch origin remote (and submodules) from https to ssh  |
+| target           | what it does                                             |
+| ---------------- | -------------------------------------------------------- |
+| `make home`      | build + activate `homeConfigurations.ak`                 |
+| `make arch`      | system half of an Arch machine (ansible, every role)     |
+| `make wsl`       | system half of Ubuntu on WSL2, then switch (re-runnable) |
+| `make lint`      | every pre-commit hook on every file                      |
+| `make test`      | Arch playbook dry run in a container (docker)            |
+| `make clean`     | build outputs, user-level nix garbage, AUR builds        |
+| `make use-ssh`   | switch origin remote (and submodules) from https to ssh  |
+| `make use-https` | switch origin remote (and submodules) from ssh to https  |
 
-## Keys
+Per-directory targets: `make -C home help`, `make -C system/Arch help`.
 
-The SSH and GPG keys are the one thing this repo cannot carry, and nothing in it
-installs them: copy `~/.ssh` and `~/.gnupg` across by hand, or re-import the gpg key
-from a backup, then fix the modes -- `0700` on the directories, `0600` on the private
-keys. Leave `gpg.conf` and `gpg-agent.conf` alone, home-manager owns those and
-rewrites them on every `make home`.
+## More docs
 
-### Keys unlocked at login
-
-`gpg-agent` (home-manager, `home/modules/git.nix`) caches the passphrase and prompts
-in its own window rather than over a TUI: `pinentry-gnome3`, or on WSL `pinentry-qt`
-through WSLg (WSL has no gcr prompter, gnome3 would fall back to curses). The first
-`git push` and the first signed commit after a login ask once each; `commit.gpgsign`
-is on, so a missing signing key only shows up as a failure at the first commit --
-`git config user.signingkey` says which one `git.nix` expects.
-
-The cache drops a key 8 hours after its last use and 24 hours after the unlock at
-the latest. `wsl --shutdown`, `gpgconf --kill gpg-agent` or a `make home` that
-restarts the unit clears it sooner; whichever client signs next asks again.
-
-## Nextcloud
-
-`~/Nextcloud` is a streamed WebDAV mount of `http://lab:8080`, not a sync folder --
-`home/modules/nextcloud.nix`, no desktop client. Like the keys, the app password is
-not in this repo, and without it the mount stays skipped:
-
-```bash
-install -d -m700 ~/.config/rclone && read -s "pw?Nextcloud app password: " && echo && rclone obscure "$pw" > ~/.config/rclone/nextcloud-app-password && unset pw && chmod 600 ~/.config/rclone/nextcloud-app-password
-```
-
-Store it obscured: rclone misreads an app password as already-obscured otherwise.
+- [Keys and Nextcloud](docs/keys.md): SSH/GPG keys and the Nextcloud app password, which the repo cannot carry
+- [DMS plugins](docs/dms-plugins.md): pinned plugin lockfile
+- [Troubleshooting](docs/troubleshooting.md): workarounds for known issues
+- Per-system details: `system/<System>/README.md`
 
 ## Currently used with
 
@@ -164,93 +141,3 @@ Store it obscured: rclone misreads an app password as already-obscured otherwise
 - [tmux](https://github.com/tmux/tmux/wiki) + [zsh](https://www.zsh.org/) + [powerlevel10k](https://github.com/romkatv/powerlevel10k)
 - [LazyVim](http://lazyvim.org/)
 - [Hyprland](https://hyprland.org/) + [DankMaterialShell](https://github.com/duxlabs-dev/dux-shell) (DMS)
-
-## DMS plugins
-
-`home/.config/dms/plugins.lock.json` pins every plugin to a commit and
-is tracked; the clones under `plugins/` are gitignored. `make home` re-clones the
-ones a machine is missing, and `plugin_settings.json` / `settings.json` enable them.
-
-```bash
-dms plugins install <id>   # or the DMS settings GUI; rewrites the lockfile
-dms plugins update         # then commit the lockfile
-```
-
-## Workarounds & Possible Fixes
-
-### `gcr-ssh-agent` spamming processes at 99% CPU
-
-A private key it cannot read is retried in a loop. Its permissions are too open:
-
-```bash
-journalctl --user -u gcr-ssh-agent.service -b
-chmod 600 ~/.ssh/<key>
-```
-
-### DMS does not start after login
-
-DMS runs as `dms.service`, which uwsm pulls in via `graphical-session.target`.
-
-```bash
-systemctl --user is-active graphical-session.target   # inactive -> not a uwsm session
-systemctl --user status dms.service
-journalctl --user -u dms.service -b
-```
-
-The AUR package `dms` is a DLNA server, not DMS, and owns the same
-`/usr/bin/dms`. If it is still installed, `sudo pacman -Rns dms` before `make arch`.
-
-### `yay` fails with a `libalpm.so` error
-
-`yay` is built from source (the AUR `yay`, not `yay-bin`) against the pacman of
-the day, so a pacman update can leave it stale:
-
-```
-yay: error while loading shared libraries: libalpm.so.XX: cannot open shared object file
-```
-
-`make arch` skips anything `pacman -Q` already reports, so it will not rebuild
-yay on its own. Remove it first and let ansible build it again:
-
-```bash
-sudo pacman -Rns yay && make arch
-```
-
-### Python CLI not in nixpkgs
-
-Ubuntu's system Python refuses `pip install` (PEP 668), and `pipx` is not
-installed. Use `uv` (from the Nix profile) instead: each tool gets its own venv,
-the CLI is linked into `~/.local/bin`, no `sudo`:
-
-```bash
-uv tool install ffmpeg-quality-metrics
-uv tool upgrade ffmpeg-quality-metrics
-uv tool list
-```
-
-Prefer a nixpkgs package in `home/modules/` when one exists; `uv tool` installs
-are not reproduced by `make home`.
-
-### WSL Install Not Working
-
-If you get:
-
-```bash
-E: Release file for http://archive.ubuntu.com/ubuntu/dists/resolute-updates/InRelease is not valid yet (invalid for another 1h 9min 10s). Updates for this repository will not be applied.
-```
-
-Check if your Windows time is up-to-date and sync if necessary.
-
-### Shift+Enter does not insert a newline in Claude Code (WSL)
-
-Windows Terminal sends a plain Enter for Shift+Enter, so multi-line input in
-Claude Code submits instead. Bind it to send `ESC` + `CR`:
-
-1. Open Windows Terminal, `Ctrl+Shift+,` to open `settings.json`.
-2. Add to the `actions` array:
-
-   ```json
-   { "command": { "action": "sendInput", "input": "\u001b\r" }, "keys": "shift+enter" }
-   ```
-
-3. Save. Windows Terminal reloads the settings on its own.
