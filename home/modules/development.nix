@@ -78,6 +78,15 @@
     gcc
     (lib.setPrio 20 clang)
     (lib.setPrio 21 clang_21) # bin/clang collides with clang
+    # icx/icpx/ifx only; the full toolkit pulls in vtune, mpi, mkl
+    (lib.setPrio 22 (
+      intel-oneapi-toolkit.override {
+        components = [
+          "intel.oneapi.lin.dpcpp-cpp-compiler"
+          "intel.oneapi.lin.ifort-compiler"
+        ];
+      }
+    ))
     clang-tools
     llvm
     lldb
