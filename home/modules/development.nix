@@ -24,7 +24,7 @@
     # --- go ---
     go
     gopls
-    (lib.lowPrio gotools) # bin/bundle collides with ruby
+    gotools
 
     # --- rust ---
     rustup
@@ -40,39 +40,11 @@
     maven
     gradle
 
-    # --- haskell ---
-    ghc
-    cabal-install
-    stack
-    haskell-language-server
-
-    # --- ocaml ---
-    ocaml
-    opam
-    dune_3
-
     # --- lua ---
     lua5_4
     luarocks
     lua54Packages.luacheck
     stylua
-
-    # --- dart / flutter ---
-    flutter
-
-    # --- racket ---
-    racket
-    graphviz
-
-    # --- dotnet ---
-    (dotnetCorePackages.combinePackages [
-      dotnetCorePackages.sdk_6_0
-      dotnetCorePackages.sdk_7_0
-      dotnetCorePackages.sdk_8_0
-      dotnetCorePackages.sdk_9_0
-      dotnetCorePackages.sdk_10_0
-    ])
-    powershell
 
     # --- c / c++ ---
     gcc
@@ -94,33 +66,24 @@
     boost
     (lib.setPrio 20 pkgsCross.mingwW64.buildPackages.gcc)
 
-    # --- ruby / php / r ---
-    ruby
-    php
-    php.packages.composer
-    R
-
     # --- scientific / build deps ---
-    ffmpeg-full
-    qt6.qtbase
-    bazel
+    ffmpeg
     arduino-cli
     bison
     flex
     eigen
     spglib
     jkqtplotter
-    openbabel
     libarchive
     msgpack-cxx
     glew
     mmtf-cpp
     libmsym
     hdf5
-    vtk
 
     # --- latex / docs ---
-    texliveFull
+    texliveMedium
+    graphviz
     plantuml
     pandoc
     texi2html
@@ -131,7 +94,6 @@
 
   home.extraOutputsToInstall = [
     "devman"
-    "devdoc"
   ];
 
   home.sessionVariables.ANDROID_HOME = "$HOME/Android/Sdk";

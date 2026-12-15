@@ -86,7 +86,7 @@ in
     (suffixed "0.13" [ "zig" ] pkgs.zig_0_13)
     (suffixed "0.14" [ "zig" ] pkgs.zig_0_14)
 
-    # --- python / haskell --- already versioned; prios must differ or buildEnv collides
+    # --- python --- already versioned; prios must differ or buildEnv collides
     # (default python3 from development.nix keeps prio 5 and wins python/python3/pip)
     (lib.setPrio 20 py27-37.python27)
     (lib.setPrio 21 py35.python35)
@@ -99,9 +99,6 @@ in
     (lib.setPrio 28 pkgs.python312)
     (lib.setPrio 29 pkgs.python313)
     (lib.setPrio 30 pkgs.python314)
-    (lib.setPrio 13 pkgs.haskell.compiler.ghc94)
-    (lib.setPrio 14 pkgs.haskell.compiler.ghc96)
-    (lib.setPrio 15 pkgs.haskell.compiler.ghc98)
   ]
   # --- gcc ---
   ++ gcc "13" pkgs.gcc13

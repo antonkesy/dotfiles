@@ -8,6 +8,21 @@ in
     neovim
     gettext
     tree-sitter
+
+    # LSPs/tools for nvim; on PATH so mason skips them (lua/plugins/lsp-nix.lua)
+    # clangd, ruff, stylua, shellcheck come from development.nix/terminal.nix
+    # rustup's rust-analyzer proxy owns the plain name (and its component misses libz under nix)
+    (writeShellScriptBin "rust-analyzer-nix" ''exec ${rust-analyzer}/bin/rust-analyzer "$@"'')
+    lua-language-server
+    bash-language-server
+    shfmt
+    pyright
+    jdt-language-server
+    neocmakelsp
+    nixd
+    marksman
+    markdownlint-cli2
+    yaml-language-server
   ];
 
   home.sessionVariables = {
