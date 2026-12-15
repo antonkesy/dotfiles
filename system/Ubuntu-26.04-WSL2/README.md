@@ -40,6 +40,13 @@ Then, from an elevated Windows PowerShell:
 .\system\Ubuntu-26.04-WSL2\shrink.ps1
 ```
 
+If script execution is disabled (`running scripts is disabled on this system`),
+bypass the execution policy for this one run (from `system\Ubuntu-26.04-WSL2`):
+
+```powershell
+powershell.exe -ExecutionPolicy Bypass -File ".\shrink.ps1"
+```
+
 It runs `wsl --shutdown` and compacts the `ext4.vhdx` of every registered
 distro (found under `HKCU:\...\Lxss`). It uses `Optimize-VHD -Mode Full`
 when the Hyper-V module is present, otherwise `diskpart compact vdisk`.
