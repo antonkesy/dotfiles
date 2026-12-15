@@ -18,15 +18,3 @@ is on, so a missing signing key only shows up as a failure at the first commit -
 The cache drops a key 8 hours after its last use and 24 hours after the unlock at
 the latest. `wsl --shutdown`, `gpgconf --kill gpg-agent` or a `make home` that
 restarts the unit clears it sooner; whichever client signs next asks again.
-
-## Nextcloud
-
-`~/Nextcloud` is a streamed WebDAV mount of `http://lab:8080`, not a sync folder --
-`home/modules/nextcloud.nix`, no desktop client. Like the keys, the app password is
-not in this repo, and without it the mount stays skipped:
-
-```bash
-install -d -m700 ~/.config/rclone && read -s "pw?Nextcloud app password: " && echo && rclone obscure "$pw" > ~/.config/rclone/nextcloud-app-password && unset pw && chmod 600 ~/.config/rclone/nextcloud-app-password
-```
-
-Store it obscured: rclone misreads an app password as already-obscured otherwise.

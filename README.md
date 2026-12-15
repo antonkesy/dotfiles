@@ -130,7 +130,7 @@ Per-directory targets: `make -C home help`, `make -C system/Arch help`.
 
 ## More docs
 
-- [Keys and Nextcloud](docs/keys.md): SSH/GPG keys and the Nextcloud app password, which the repo cannot carry
+- [Keys](docs/keys.md): SSH/GPG keys, which the repo cannot carry
 - [DMS plugins](docs/dms-plugins.md): pinned plugin lockfile
 - [Troubleshooting](docs/troubleshooting.md): workarounds for known issues
 - Per-system details: `system/<System>/README.md`

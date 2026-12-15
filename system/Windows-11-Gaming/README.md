@@ -9,7 +9,7 @@
 - runtimes: .NET 10 and 8 Desktop Runtimes, VC++ 2015+ and 2013 redists (x64,
   x86), WebView2, the DirectX June 2010 and XNA 4.0 runtimes for older games
 - apps: PowerShell 7, 7-Zip, PowerToys, Chrome, Steam, Epic, Ubisoft Connect,
-  Rockstar, Discord, Alacritty, VS Code, G HUB, the Nextcloud client, Tailscale
+  Rockstar, Discord, Alacritty, VS Code, G HUB, Tailscale
 - the Alacritty config from `home/.config/alacritty` into `~\.config\alacritty`,
   under a `%APPDATA%\alacritty\alacritty.toml` that imports it with window
   decorations (all overwritten on every run)

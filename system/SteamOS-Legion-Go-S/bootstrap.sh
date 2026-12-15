@@ -19,10 +19,6 @@ EMUDECK="$HOME/Applications/EmuDeck.AppImage"
 # emudeck's own path, so its wizard updates this one instead of adding a second
 DUCKSTATION="$HOME/Applications/DuckStation.AppImage"
 DUCKSTATION_URL=https://github.com/stenzek/duckstation/releases/download/latest/DuckStation-x64.AppImage
-RCLONE="$HOME/.local/bin/rclone"
-GAMES_SYNC="$HOME/.local/bin/nextcloud-games"
-GAMES_SYNC_URL=https://raw.githubusercontent.com/antonkesy/dotfiles/main/system/SteamOS-Legion-Go-S/nextcloud-games.sh
-GAMES_DESKTOP="$HOME/.local/share/applications/nextcloud-games.desktop"
 SSH_KEYS=https://github.com/antonkesy.keys
 AUTH_KEYS="$HOME/.ssh/authorized_keys"
 FLATPAK_APPS="${XDG_DATA_HOME:-$HOME/.local/share}/flatpak/exports/share/applications"
@@ -101,35 +97,6 @@ fi
 if [ ! -e "$DUCKSTATION" ]; then
 	fetch_exe "$DUCKSTATION_URL" "$DUCKSTATION"
 	add_to_steam "$DUCKSTATION"
-fi
-
-if [ ! -x "$RCLONE" ]; then
-	v="$(curl -fsSL https://downloads.rclone.org/version.txt | sed 's/^rclone //')"
-	zip="rclone-$v-linux-amd64.zip"
-	(
-		cd "$TMP"
-		curl -fsSL "https://downloads.rclone.org/$v/$zip" -o "$zip"
-		curl -fsSL "https://downloads.rclone.org/$v/SHA256SUMS" | grep "  $zip\$" | sha256sum -c --quiet
-	)
-	python3 -m zipfile -e "$TMP/$zip" "$TMP"
-	install -Dm755 "$TMP/${zip%.zip}/rclone" "$RCLONE"
-fi
-
-# every run, so it follows main
-curl -fsSL "$GAMES_SYNC_URL" -o "$TMP/nextcloud-games"
-install -Dm755 "$TMP/nextcloud-games" "$GAMES_SYNC"
-if [ ! -e "$GAMES_DESKTOP" ]; then
-	mkdir -p "$(dirname "$GAMES_DESKTOP")"
-	cat >"$GAMES_DESKTOP" <<EOF
-[Desktop Entry]
-Type=Application
-Name=Nextcloud Games
-Comment=Copy new ROMs and BIOS files from Nextcloud
-Exec=konsole -e $GAMES_SYNC
-Icon=folder-cloud
-Terminal=false
-EOF
-	add_to_steam "$GAMES_DESKTOP"
 fi
 
 echo "Done. Run EmuDeck once for its setup wizard (keep DuckStation selected), then switch to Gaming Mode (Decky is in the Quick Access menu)."

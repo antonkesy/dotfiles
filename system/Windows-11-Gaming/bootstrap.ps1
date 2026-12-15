@@ -28,7 +28,6 @@ $PACKAGES = @(
 	'Alacritty.Alacritty',
 	'Microsoft.VisualStudioCode',
 	'Logitech.GHUB',
-	'Nextcloud.NextcloudDesktop',
 	'Tailscale.Tailscale'
 )
 # fanatec ships nothing to winget; current link on https://www.fanatec.com/us/en/s/download-apps-driver

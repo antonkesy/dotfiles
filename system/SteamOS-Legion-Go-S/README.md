@@ -12,8 +12,6 @@
 | ProtonDB Badges | ProtonDB rating on game pages (Decky plugin)     | Decky store zip, sha256-checked        | `~/homebrew/plugins/protondb-decky`     | --             |
 | EmuDeck         | sets up and updates emulators                    | latest x86_64 AppImage from GitHub     | `~/Applications/EmuDeck.AppImage`       | yes            |
 | DuckStation     | PS1 emulator                                     | `latest` x64 AppImage from GitHub      | `~/Applications/DuckStation.AppImage`   | yes            |
-| rclone          | talks to Nextcloud for `nextcloud-games`         | downloads.rclone.org, sha256-checked   | `~/.local/bin/rclone`                   | --             |
-| Nextcloud Games | copies new ROMs and BIOS files from Nextcloud    | `nextcloud-games.sh` on `main`         | `~/.local/bin/nextcloud-games`          | yes            |
 | sshd            | `ssh deck@<host>` from the other machines        | ships with SteamOS, enabled            | `sshd` unit, `~/.ssh/authorized_keys`   | --             |
 
 Protontricks gets `/run/media` so it sees SD card libraries. Shortcuts are added
@@ -34,33 +32,12 @@ already there stay, so one removed from GitHub has to be removed here by hand.
 Password login stays on as SteamOS ships it, with the `deck` password from
 `passwd`. Log in as `deck`, not `ak`.
 
-## Games from Nextcloud
-
-Put games in Nextcloud under `Emulation/`, laid out like EmuDeck's
-`~/Emulation`: `Emulation/roms/psx/<game>.chd`, `Emulation/roms/<system>/...`
-for the rest, BIOS files (`scph5501.bin` for DuckStation) in `Emulation/bios`.
-Then start Nextcloud Games from the Steam library, in Gaming Mode too. It opens
-Konsole, copies whatever is new into EmuDeck's `romsPath` and `biosPath` (read
-from `~/.config/EmuDeck/settings.sh`, so a library on the SD card works), and
-closes after 30 seconds. ES-DE and DuckStation show the new games on their next
-start; Steam ROM Manager (EmuDeck, Desktop Mode) turns them into Steam tiles.
-
-The first run asks for a Nextcloud app password and stores it obscured in
-`~/.config/rclone/nextcloud-app-password`, the same file the other machines
-use. A wrong one: delete that file and run again. It talks to
-`http://lab:8080` like `home/modules/nextcloud.nix`, so it needs the home
-network.
-
-It only copies, never deletes, on either side. A game deleted on the device to
-free space comes back on the next run unless it is gone from Nextcloud too.
-
 ## Re-runs and updates
 
 Re-running skips what is there, so it never updates the Flatpaks (`flatpak update
---user`, or Discover), Decky (its own settings page) or rclone (`rclone
-selfupdate`). It does reinstall Decky if `plugin_loader` is not running,
-ProtonDB Badges when the store has a newer version, and `nextcloud-games` every
-time. EmuDeck updates itself and the emulators, DuckStation included.
+--user`, or Discover) or Decky (its own settings page). It does reinstall Decky
+if `plugin_loader` is not running, and ProtonDB Badges when the store has a
+newer version. EmuDeck updates itself and the emulators, DuckStation included.
 
 Games box only: like Windows-11-Gaming this clones nothing and never runs
 `make home`. The root is read-only, so nothing goes through pacman; everything
