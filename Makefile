@@ -1,9 +1,10 @@
-.PHONY: help home arch wsl lint test clean use-ssh use-https
+.PHONY: help home arch wsl shrink lint test clean use-ssh use-https
 
 help:
 	@echo "  home      - build and activate home (home/)"
 	@echo "  arch      - system half of an Arch machine (system/Arch)"
 	@echo "  wsl       - system half of Ubuntu on WSL2, then switch (system/Ubuntu-26.04-WSL2)"
+	@echo "  shrink    - WSL: drop caches/trash/temp, fstrim; then run shrink.ps1 on Windows"
 	@echo "  lint      - every pre-commit hook on every file"
 	@echo "  test      - Arch playbook dry run in a container (docker)"
 	@echo "  clean     - build outputs, nix garbage, AUR builds"
@@ -19,6 +20,9 @@ arch:
 
 wsl:
 	bash system/Ubuntu-26.04-WSL2/bootstrap.sh
+
+shrink:
+	bash system/Ubuntu-26.04-WSL2/shrink.sh
 
 lint:
 	pre-commit run --all-files

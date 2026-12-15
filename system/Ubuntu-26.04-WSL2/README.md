@@ -21,6 +21,29 @@
 Re-runnable via `make wsl`. Run `wsl --shutdown` once after the first run; the
 `docker` group takes effect after that and a fresh login.
 
+## Shrink
+
+`make shrink` frees space inside the distro and trims it:
+
+- apt cache, orphaned packages
+- journal older than 3 days, coredumps, rotated logs
+- `/tmp`, `/var/tmp` entries untouched for 2+ days (plus `systemd-tmpfiles --clean`)
+- trash, `~/.cache` files unused for 30+ days
+- old nix generations and unreferenced store paths
+- dangling docker images and build cache (containers and volumes kept)
+- npm/pip/go caches
+- `sudo fstrim -av`
+
+Then, from an elevated Windows PowerShell:
+
+```powershell
+.\system\Ubuntu-26.04-WSL2\shrink.ps1
+```
+
+It runs `wsl --shutdown` and compacts the `ext4.vhdx` of every registered
+distro (found under `HKCU:\...\Lxss`). It uses `Optimize-VHD -Mode Full`
+when the Hyper-V module is present, otherwise `diskpart compact vdisk`.
+
 ## HandBrake
 
 `handbrake.sh` runs at the end of `bootstrap.sh`, or alone:
