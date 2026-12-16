@@ -15,9 +15,10 @@
   decorations (all overwritten on every run)
 - the Fanatec App from a pinned vendor zip, because Fanatec ships nothing to
   winget
-- last, Pi-hole on lab (`192.168.178.29`) as the only DNS server of every
-  connected physical adapter, with the IPv6 DNS the Fritz!Box hands out (DHCPv6
-  and router advertisements) cleared, so the `*.antonkesy.de` names resolve
+- last, Pi-hole on lab (`192.168.0.29`) as the only DNS server of every
+  connected physical adapter, with any IPv6 DNS the router hands out (DHCPv6
+  and router advertisements) cleared, so the `*.antonkesy.de` names resolve.
+  Skipped with an error when Pi-hole does not answer for `lab.antonkesy.de`
 
 ## Run
 
@@ -32,7 +33,7 @@ the commit pinned in the script (bump it with the `themes` submodule).
 
 Overrides, for a single run:
 
-- `$env:PIHOLE`: DNS server instead of `192.168.178.29`
+- `$env:PIHOLE`: DNS server instead of `192.168.0.29`
 - `$env:FANATEC_URL`: Fanatec zip instead of the pinned `$FANATEC_URL`. When
   the pinned zip 404s, take the new link from
   <https://www.fanatec.com/us/en/s/download-apps-driver> and bump
