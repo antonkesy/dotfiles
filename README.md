@@ -67,9 +67,17 @@ curl -fsSL https://raw.githubusercontent.com/antonkesy/dotfiles/main/system/Ubun
 
 **Windows 11**
 
+Win+X > Terminal (Admin), then run the one for the box.
+
+Gaming:
+
 ```powershell
-# Win+X > Terminal (Admin); Gaming or Work
 irm https://raw.githubusercontent.com/antonkesy/dotfiles/main/system/Windows-11-Gaming/bootstrap.ps1 | iex
+```
+
+Work:
+
+```powershell
 irm https://raw.githubusercontent.com/antonkesy/dotfiles/main/system/Windows-11-Work/bootstrap.ps1 | iex
 ```
 
