@@ -15,6 +15,7 @@ export SAVEHIST=100000
 
 source ${HOME}/.config/zsh/untracked.zsh
 source ${HOME}/.config/zsh/alias.zsh
+source ${HOME}/.config/zsh/nvim.zsh
 source ${HOME}/.config/zsh/zinit.zsh
 source ${HOME}/.config/zsh/options.zsh
 source ${HOME}/.config/zsh/path.zsh
