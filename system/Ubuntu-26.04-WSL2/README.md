@@ -28,10 +28,11 @@ Re-runnable via `make wsl`. Run `wsl --shutdown` once after the first run; the
 - apt cache, orphaned packages
 - journal older than 3 days, coredumps, rotated logs
 - `/tmp`, `/var/tmp` entries untouched for 2+ days (plus `systemd-tmpfiles --clean`)
-- trash, `~/.cache` files unused for 30+ days
+- trash, whole `~/.cache/*` entries with no file used for 30+ days (never
+  single files: caches like pre-commit and nix break with holes)
 - old nix generations and unreferenced store paths
 - dangling docker images and build cache (containers and volumes kept)
-- npm/pip/go caches
+- npm/pip/go caches, unreachable uv entries, unused pre-commit repos
 - `sudo fstrim -av`
 
 Then, from an elevated Windows PowerShell:

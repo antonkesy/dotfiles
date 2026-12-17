@@ -30,8 +30,13 @@ rm -rf "${XDG_DATA_HOME:-$HOME/.local/share}/Trash/"{files,info,expunged}/* 2>/d
 sudo rm -rf /root/.local/share/Trash/* 2>/dev/null
 
 step "user cache entries unused for 30+ days"
-find "${XDG_CACHE_HOME:-$HOME/.cache}" -mindepth 1 -type f -atime +30 -delete 2>/dev/null
-find "${XDG_CACHE_HOME:-$HOME/.cache}" -mindepth 1 -type d -empty -delete 2>/dev/null
+# Whole top-level entries only: tools rebuild a missing cache, but not one with
+# holes (pre-commit, nix and uv index their files and break on partial deletes).
+# Directories are skipped in the check since this find refreshes their atime.
+find "${XDG_CACHE_HOME:-$HOME/.cache}" -mindepth 1 -maxdepth 1 -print0 2>/dev/null |
+	while IFS= read -r -d '' entry; do
+		[ -n "$(find "$entry" ! -type d -atime -31 -print -quit 2>/dev/null)" ] || rm -rf "$entry"
+	done
 
 step "nix: old generations and unreferenced store paths"
 if have nix-collect-garbage; then
@@ -49,6 +54,8 @@ have npm && npm cache clean --force
 have pip3 && pip3 cache purge 2>/dev/null
 have go && go clean -cache
 have cargo-cache && cargo-cache --autoclean
+have uv && uv cache prune
+have pre-commit && pre-commit gc
 
 step "fstrim"
 sudo fstrim -av
