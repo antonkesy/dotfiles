@@ -1,9 +1,10 @@
-.PHONY: help home arch wsl shrink lint test clean use-ssh use-https
+.PHONY: help home arch wsl upgrade shrink lint test clean use-ssh use-https
 
 help:
 	@echo "  home      - build and activate home (home/)"
 	@echo "  arch      - system half of an Arch machine (system/Arch)"
 	@echo "  wsl       - system half of Ubuntu on WSL2, then switch (system/Ubuntu-26.04-WSL2)"
+	@echo "  upgrade   - system packages, flatpak, flake inputs + switch, zinit, hyprpm"
 	@echo "  shrink    - WSL: drop caches/trash/temp, fstrim; then run shrink.ps1 on Windows"
 	@echo "  lint      - every pre-commit hook on every file"
 	@echo "  test      - Arch playbook dry run in a container (docker)"
@@ -20,6 +21,15 @@ arch:
 
 wsl:
 	bash system/Ubuntu-26.04-WSL2/bootstrap.sh
+
+# zinit runs without -i: an interactive shell on WSL would attach to tmux
+upgrade:
+	if command -v pacman >/dev/null 2>&1; then sudo pacman -Syu --noconfirm; \
+	elif command -v apt-get >/dev/null 2>&1; then sudo apt-get update && sudo apt-get upgrade -y; fi
+	if command -v flatpak >/dev/null 2>&1; then sudo flatpak update -y; fi
+	$(MAKE) -C home update switch
+	zsh -c 'source ~/.zinit/bin/zinit.zsh && zinit update --all'
+	if command -v hyprpm >/dev/null 2>&1; then hyprpm update; fi
 
 shrink:
 	bash system/Ubuntu-26.04-WSL2/shrink.sh
