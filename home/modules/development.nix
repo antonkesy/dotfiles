@@ -64,7 +64,7 @@
     valgrind
     gtest
     boost
-    (lib.setPrio 20 pkgsCross.mingwW64.buildPackages.gcc)
+    (lib.setPrio 20 pkgsCross.mingw-msvcrt-x86_64.buildPackages.gcc)
 
     # --- scientific / build deps ---
     ffmpeg

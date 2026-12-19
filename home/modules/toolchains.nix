@@ -71,7 +71,6 @@ in
 {
   home.packages = [
     # --- clang ---
-    (suffixed "18" clangBins pkgs.clang_18)
     (suffixed "19" clangBins pkgs.clang_19)
     (suffixed "20" clangBins pkgs.clang_20)
 
@@ -83,7 +82,6 @@ in
     (suffixed "1.26" [ "go" ] pkgs.go_1_26)
 
     # --- zig ---
-    (suffixed "0.13" [ "zig" ] pkgs.zig_0_13)
     (suffixed "0.14" [ "zig" ] pkgs.zig_0_14)
 
     # --- python --- already versioned; prios must differ or buildEnv collides
