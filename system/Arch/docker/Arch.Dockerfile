@@ -1,6 +1,8 @@
 # make test / make dev in system/Arch; build context is the repo root
 FROM archlinux:latest AS base
 
+# just the login name, not a secret
+# hadolint ignore=DL3064
 ARG USERNAME=ak
 ARG UID=1000
 ARG GID=1000
