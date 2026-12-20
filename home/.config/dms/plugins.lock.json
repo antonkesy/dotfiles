@@ -3,7 +3,7 @@
   "plugins": {
     "dockerManager": {
       "repo": "https://github.com/LuckShiba/DmsDockerManager",
-      "commit": "9e6a01283e169c46eff7a157202b1b8ab48577b1"
+      "commit": "65a705b57639822720893123b5af88142291dde4"
     }
   }
 }

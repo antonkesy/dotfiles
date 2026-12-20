@@ -148,4 +148,4 @@ Per-directory targets: `make -C home help`, `make -C system/Arch help`.
 - Arch / Ubuntu on WSL
 - [tmux](https://github.com/tmux/tmux/wiki) + [zsh](https://www.zsh.org/) + [powerlevel10k](https://github.com/romkatv/powerlevel10k)
 - [LazyVim](http://lazyvim.org/)
-- [Hyprland](https://hyprland.org/) + [DankMaterialShell](https://github.com/duxlabs-dev/dux-shell) (DMS)
+- [Hyprland](https://hyprland.org/) + [Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell) (DMS)

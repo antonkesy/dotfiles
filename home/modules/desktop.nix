@@ -53,10 +53,6 @@ in
     lib.genAttrs linked (rel: {
       source = link rel;
     })
-    # pre-2.0 dms (Arch extra) still reads the old dir; 2.x leaves the link alone
-    // {
-      "DankMaterialShell".source = link "dms";
-    }
     // lib.listToAttrs (
       map (name: {
         name = "autostart/${name}.desktop";

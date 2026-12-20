@@ -66,6 +66,8 @@ end)
 require("dms.colors")
 pcall(require, "dms.outputs") -- gitignored, DMS writes it
 require("dms.layout")
+require("dms.input")
+pcall(require, "dms.animations") -- gitignored, DMS writes it
 pcall(require, "dms.cursor") -- gitignored, DMS writes it
 require("dms.binds")
 require("dms.binds-user")

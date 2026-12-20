@@ -15,10 +15,10 @@
           - hyprland
           - hyprland-protocols
           - uwsm
-          - dms-shell
+          - dux-shell
           # --- DMS optional deps ---
           - cava # audio visualizer
-          - dgop # system telemetry widgets
+          - dux-gop # system telemetry widgets
           - matugen # wallpaper theming (disabled via DMS_DISABLE_MATUGEN, but present)
           - qt6-multimedia # sound feedback
           - cups-pk-helper # printer management
@@ -155,8 +155,8 @@
         aur_packages:
           - pyprland # hyprland scratchpads
           - bibata-cursor-theme-bin
-          - dankcalendar-bin # DMS calendar app
-          - dsearch-bin # DMS filesystem search
+          - dux-calendar-bin # DMS calendar app
+          - dux-search-bin # DMS filesystem search
           - wayscriber-bin
           - python-pympress
           - ttf-ms-fonts

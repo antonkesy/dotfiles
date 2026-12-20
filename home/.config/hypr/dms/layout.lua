@@ -7,7 +7,14 @@ hl.config({
 	},
 	decoration = {
 		rounding = 0,
+		blur = {
+			passes = 2,
+		},
 	},
 })
+
+-- Hand-written or migrated hyprland.lua often lacks these; Hyprland would tween every DMS layer move.
+hl.layer_rule({ match = { namespace = "^(quickshell)$" }, no_anim = true })
+hl.layer_rule({ match = { namespace = "^dms:.*" }, no_anim = true })
 
 -- bar-xray off
