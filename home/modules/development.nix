@@ -87,9 +87,6 @@
     plantuml
     pandoc
     texi2html
-
-    # --- android ---
-    android-tools
   ];
 
   home.extraOutputsToInstall = [
@@ -98,6 +95,18 @@
 
   home.sessionVariables.ANDROID_HOME = "$HOME/Android/Sdk";
   home.sessionVariables.UV_VENV_SEED = "1";
+
+  # writable SDK so Android Studio / Gradle can add to it; only missing packages hit the network
+  home.activation.androidSdk = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    sdk="$HOME/Android/Sdk"
+    missing=()
+    for p in platform-tools "cmdline-tools;latest" emulator "platforms;android-37.0" "build-tools;37.0.0"; do
+      [ -d "$sdk/''${p//;//}" ] || missing+=("$p")
+    done
+    if [ ''${#missing[@]} -gt 0 ]; then
+      run ${pkgs.bash}/bin/bash -c 'yes | ${pkgs.android-studio-tools}/bin/sdkmanager --sdk_root="$0" "''${@}" >/dev/null' "$sdk" "''${missing[@]}"
+    fi
+  '';
 
   home.activation.rustupToolchain = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     if ! ${pkgs.rustup}/bin/rustup show active-toolchain >/dev/null 2>&1; then
