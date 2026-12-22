@@ -23,7 +23,12 @@ ZVM_VI_EDITOR=nvim                 # vv in normal mode -> opens nvim
 autoload -Uz promptinit
 promptinit
 
+# completions shipped by home-manager packages (just, atuin, gh, ...);
+# appended, so system and zsh-completions functions win
+[[ -d $HOME/.nix-profile/share/zsh/site-functions ]] && fpath+=("$HOME/.nix-profile/share/zsh/site-functions")
+
 # completion: one compinit, one dump; -C skips the compaudit (ZSH_DISABLE_COMPFIX)
+# and the rescan for new functions: delete the dump after adding completions
 [[ -d ${XDG_CACHE_HOME:-$HOME/.cache}/zsh ]] || mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
 autoload -Uz compinit
 compinit -C -d "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/compdump"
