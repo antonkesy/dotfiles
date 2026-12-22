@@ -148,6 +148,18 @@
           - libtiff
         state: present
 
+    # pre-2.2 DMS names; they conflict with the dux-* AUR packages
+    - name: Remove renamed DMS packages
+      become: true
+      community.general.pacman:
+        name:
+          - dankcalendar-bin
+          - dankcalendar-bin-debug
+          - dsearch-bin
+          - dsearch-bin-debug
+          - dms-debug
+        state: absent
+
     - name: Install helpers and GUI apps from the AUR
       ansible.builtin.include_role:
         name: aur_build
