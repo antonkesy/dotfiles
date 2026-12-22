@@ -33,6 +33,7 @@ source ${HOME}/.config/zsh/scripts.zsh
 source ${HOME}/.config/zsh/p10k.zsh
 source ${HOME}/.config/zsh/opam.zsh
 source ${HOME}/.config/zsh/rust.zsh
+source ${HOME}/.config/zsh/ai.zsh
 
 # sdkman must be last
 source ${HOME}/.config/zsh/sdkman.zsh
