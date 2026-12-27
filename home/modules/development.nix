@@ -58,7 +58,10 @@
     cmake
     ninja
     meson
-    conan
+    # TODO: drop once nixpkgs relaxes conan's python-dateutil<3 pin
+    (conan.overridePythonAttrs (old: {
+      pythonRelaxDeps = (old.pythonRelaxDeps or [ ]) ++ [ "python-dateutil" ];
+    }))
     bear
     cppcheck
     valgrind
