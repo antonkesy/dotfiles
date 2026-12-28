@@ -16,6 +16,17 @@
     creates: /nix/var/nix/profiles/default/bin/nix
   when: not is_container
 
+- name: Install /etc/nix/nix.custom.conf
+  become: true
+  ansible.builtin.copy:
+    src: nix.custom.conf
+    dest: /etc/nix/nix.custom.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart nix-daemon
+  when: not is_container
+
 - name: Apply homeConfigurations.ak
   ansible.builtin.command:
     argv:

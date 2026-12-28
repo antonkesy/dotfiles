@@ -69,6 +69,10 @@
     boost
     (lib.setPrio 20 pkgsCross.mingw-msvcrt-x86_64.buildPackages.gcc)
 
+    # --- nix / nixpkgs ---
+    nixfmt
+    nixpkgs-review
+
     # --- scientific / build deps ---
     ffmpeg
     arduino-cli
