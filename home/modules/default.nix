@@ -4,6 +4,7 @@
     ./options.nix
     ./base.nix
     ./terminal.nix
+    ./skills.nix
     ./dotfiles.nix
     ./desktop.nix
     ./nvim.nix
