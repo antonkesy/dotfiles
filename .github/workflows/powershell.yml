@@ -7,6 +7,9 @@ on:
     paths: ["system/Windows-11-*/**", PSScriptAnalyzerSettings.psd1, .github/workflows/powershell.yml]
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   lint:
     # static analysis only; pwsh and PSScriptAnalyzer ship with ubuntu-latest

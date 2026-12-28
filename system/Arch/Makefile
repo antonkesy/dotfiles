@@ -1,6 +1,10 @@
 REPO_ROOT := $(abspath ../..)
-PLAYBOOK := cd ansible && ansible-galaxy collection install -r requirements.yml && ansible-playbook site.yml
+# only ask Galaxy when something is missing
+GALAXY := ansible-galaxy collection install -r requirements.yml
+PLAYBOOK := cd ansible && { $(GALAXY) --offline 2>/dev/null || $(GALAXY); } && ansible-playbook site.yml
 BECOME_FLAG := $(if $(filter 1,$(IN_DOCKER)),,--ask-become-pass)
+# COLLECTIONS=dir: collections to use in the test container
+COLLECTIONS_FLAG := $(if $(COLLECTIONS),-v $(abspath $(COLLECTIONS)):/collections:ro -e ANSIBLE_COLLECTIONS_PATH=/collections)
 
 .PHONY: help arch dry lint test dev clean
 
@@ -24,7 +28,7 @@ lint:
 
 test:
 	docker build --pull -f docker/Arch.Dockerfile --target ci -t dotfiles-test-arch $(REPO_ROOT)
-	docker run --rm dotfiles-test-arch make -C system/Arch dry IN_DOCKER=1
+	docker run --rm $(COLLECTIONS_FLAG) dotfiles-test-arch make -C system/Arch dry IN_DOCKER=1
 
 dev:
 	docker build --pull -f docker/Arch.Dockerfile --target dev -t dotfiles-dev-arch $(REPO_ROOT)

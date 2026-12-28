@@ -1,10 +1,15 @@
 name: nix
 on:
   pull_request:
+    paths: [home/**, .github/workflows/nix.yml]
   push:
     branches: [main]
+    paths: [home/**, .github/workflows/nix.yml]
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   eval:
     runs-on: ubuntu-latest

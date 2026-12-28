@@ -8,9 +8,20 @@ on:
 permissions:
   contents: read
 # ansible-lint runs in pre-commit.yml, pinned there
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # saved by pre-commit.yml
+      - uses: actions/cache/restore@v6
+        id: collections
+        with:
+          path: system/Arch/ansible/.ansible
+          key: ansible-collections-${{ hashFiles('system/Arch/ansible/requirements.yml') }}
       - run: make -C system/Arch test
+        env:
+          COLLECTIONS: ${{ steps.collections.outputs.cache-hit == 'true' && 'ansible/.ansible/collections' || '' }}
