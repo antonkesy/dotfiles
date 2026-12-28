@@ -20,6 +20,7 @@
 
     # --- node ---
     nodejs
+    pnpm
 
     # --- go ---
     go
