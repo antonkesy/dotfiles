@@ -1,4 +1,4 @@
-# Private agent skills (<name>/SKILL.md), linked for every AI tool.
+# Private agent skills (<name>/SKILL.md at any depth), linked for every AI tool.
 {
   config,
   lib,
@@ -29,8 +29,8 @@ in
             run rm "$link"
           fi
         done
-        for skill in "${repo}"/*/SKILL.md; do
-          [ -f "$skill" ] || continue
+        ${pkgs.findutils}/bin/find "${repo}" -name .git -prune -o -type f -name SKILL.md -print |
+        while IFS= read -r skill; do
           dir="$(dirname "$skill")"
           link="$target/$(basename "$dir")"
           if [ -e "$link" ] && [ ! -L "$link" ]; then

@@ -55,7 +55,7 @@ asks for each passphrase once, see [docs/keys.md](docs/keys.md).
 
 Then rerun `make home`: it clones the private
 [skills](https://github.com/antonkesy/skills) repo to `~/Projects/skills` and links every
-`<name>/SKILL.md` folder into `~/.claude/skills` and `~/.agents/skills` (Codex, Antigravity).
+`<name>/SKILL.md` folder, at any depth, into `~/.claude/skills` and `~/.agents/skills` (Codex, Antigravity).
 Rerun it after adding a skill, too; edits to linked skills are live.
 
 `tailscaled` is enabled by ansible; join the tailnet once:
