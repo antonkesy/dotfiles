@@ -103,6 +103,26 @@
     - Restart journald
   when: ansible_facts.os_family == 'Archlinux'
 
+- name: Create tmp.mount drop-in dir
+  become: true
+  ansible.builtin.file:
+    path: /etc/systemd/system/tmp.mount.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  when: ansible_facts.os_family == 'Archlinux'
+
+- name: Lift the /tmp size limit and per-user quota (applies on next boot)
+  become: true
+  ansible.builtin.copy:
+    src: tmp-unlimited.conf
+    dest: /etc/systemd/system/tmp.mount.d/unlimited.conf
+    owner: root
+    group: root
+    mode: "0644"
+  when: ansible_facts.os_family == 'Archlinux'
+
 - name: Enable weekly pacman cache cleanup
   become: true
   ansible.builtin.systemd:
