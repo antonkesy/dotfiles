@@ -9,7 +9,7 @@
   become: true
   ansible.builtin.shell: >
     set -o pipefail &&
-    curl -fsSL https://install.determinate.systems/nix/tag/v3.23.3
+    curl -fsSL https://install.determinate.systems/nix/tag/v3.26.0
     | sh -s -- install {{ 'linux --init none' if ansible_facts.service_mgr != 'systemd' else '' }} --no-confirm
   args:
     executable: /bin/bash
