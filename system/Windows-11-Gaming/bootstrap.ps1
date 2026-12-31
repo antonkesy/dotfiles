@@ -64,7 +64,7 @@ foreach ($id in $PACKAGES) {
 # theme pinned to the home/.config/alacritty/themes submodule commit
 $ALACRITTY_FILES = @{
 	'https://raw.githubusercontent.com/antonkesy/dotfiles/main/home/.config/alacritty/alacritty.toml' = Join-Path $HOME '.config\alacritty\alacritty.toml'
-	'https://raw.githubusercontent.com/alacritty/alacritty-theme/f82c742634b5e840731dd7c609e95231917681a5/themes/iterm.toml' = Join-Path $HOME '.config\alacritty\themes\themes\iterm.toml'
+	'https://raw.githubusercontent.com/alacritty/alacritty-theme/52d05307d64d988e16678f98f876b54592c2777f/themes/iterm.toml' = Join-Path $HOME '.config\alacritty\themes\themes\iterm.toml'
 }
 foreach ($url in $ALACRITTY_FILES.Keys) {
 	$dest = $ALACRITTY_FILES[$url]
