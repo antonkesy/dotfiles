@@ -12,21 +12,21 @@ repos:
       - id: check-merge-conflict
       - id: detect-private-key
   - repo: https://github.com/koalaman/shellcheck-precommit
-    rev: v0.11.0
+    rev: v0.12.0
     hooks:
       - id: shellcheck
         args: ["--shell=bash", "--severity=error"]
         exclude: ^(home/.config/zsh/p10k.zsh)
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.0
+    rev: v8.30.1
     hooks:
       - id: gitleaks
   - repo: https://github.com/scop/pre-commit-shfmt
-    rev: v3.13.1-1
+    rev: v3.15.0-1
     hooks:
       - id: shfmt
   - repo: https://github.com/crate-ci/typos
-    rev: v1.50.1
+    rev: v1.53.0
     hooks:
       - id: typos
         args: ["--force-exclude"]
@@ -36,7 +36,7 @@ repos:
       - id: actionlint
   # Hand-written Hyprland Lua only; the other dms/*.lua are written by DMS.
   - repo: https://github.com/JohnnyMorganz/StyLua
-    rev: v2.6.0
+    rev: v2.7.0
     hooks:
       - id: stylua-github
         files: ^home/.config/hypr/([^/]+|dms/binds-user)\.lua$
@@ -61,7 +61,7 @@ repos:
         # into ./.ansible and resolves collections relative to the cwd.
         entry: bash -c 'cd system/Arch/ansible && exec python3 -m ansiblelint --force-color ${ANSIBLE_LINT_OFFLINE:+--offline}'
         language: python
-        additional_dependencies: [ansible-lint==25.12.2]
+        additional_dependencies: [ansible-lint==26.11.1]
         pass_filenames: false
         files: ^system/Arch/ansible/
       # upstream luacheck hook needs luarocks on the host
