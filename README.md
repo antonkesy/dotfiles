@@ -133,6 +133,8 @@ passwd
 | `make home`      | build + activate `homeConfigurations.ak`                 |
 | `make arch`      | system half of an Arch machine (ansible, every role)     |
 | `make wsl`       | system half of Ubuntu on WSL2, then switch (re-runnable) |
+| `make upgrade`   | system packages, flatpak, skills, flake, zinit, hyprpm   |
+| `make shrink`    | WSL: free space in the distro, then run `shrink.ps1`     |
 | `make lint`      | every pre-commit hook on every file                      |
 | `make test`      | Arch playbook dry run in a container (docker)            |
 | `make clean`     | build outputs, user-level nix garbage, AUR builds        |

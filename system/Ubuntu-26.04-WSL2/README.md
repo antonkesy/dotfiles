@@ -72,11 +72,12 @@ NVENC is on by default for mingw targets; NVDEC needs `--enable-nvdec` and
 clang/llvm (ffmpeg's CUDA-LLVM filters). No CUDA toolkit or driver is needed at
 build time.
 
-The Windows GUI (`win/CS`, WPF on `net10.0-windows`) uses the .NET 10 SDK from
-`home/modules/development.nix`, not apt:
+The Windows GUI (`win/CS`, WPF on `net10.0-windows`) needs the .NET 10 SDK, which
+`home/` does not install:
 
 ```bash
-dotnet build win/CS/HandBrakeWPF/HandBrakeWPF.csproj -c Release -p:EnableWindowsTargeting=true
+nix --extra-experimental-features 'nix-command flakes' shell nixpkgs#dotnet-sdk_10 -c \
+  dotnet build win/CS/HandBrakeWPF/HandBrakeWPF.csproj -c Release -p:EnableWindowsTargeting=true
 ```
 
 Then copy `build/libhb/hb.dll` next to `HandBrake.exe` in
