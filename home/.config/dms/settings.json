@@ -318,7 +318,7 @@
       "enabled": false
     }
   },
-  "configVersion": 52,
+  "configVersion": 55,
   "radiusStrength": 9,
   "motionDuration": 3,
   "dockConfigs": [
@@ -400,7 +400,8 @@
   "dmsWindowsFloatingSeeded": [
     "niri",
     "hyprland",
-    "mango"
+    "mango",
+    "umbriel"
   ],
   "controlCenterColumns": 8
 }
