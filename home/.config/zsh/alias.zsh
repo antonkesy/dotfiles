@@ -5,6 +5,7 @@ alias pls="sudo"
 
 # shortcuts
 alias m="make"
+alias j="just"
 alias g="lazygit"
 alias n="nvim"
 alias d="lazydocker"
