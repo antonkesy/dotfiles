@@ -59,7 +59,7 @@ repos:
         name: ansible-lint
         # From the playbook directory: ansible-lint installs requirements.yml
         # into ./.ansible and resolves collections relative to the cwd.
-        entry: bash -c 'cd system/Arch/ansible && exec python3 -m ansiblelint --force-color ${ANSIBLE_LINT_OFFLINE:+--offline}'
+        entry: bash -c 'cd system/Arch/ansible && exec ${ANSIBLE_LINT_OFFLINE:+env ANSIBLE_COLLECTIONS_PATH=.ansible/collections} python3 -m ansiblelint --force-color ${ANSIBLE_LINT_OFFLINE:+--offline}'
         language: python
         additional_dependencies: [ansible-lint==26.11.1]
         pass_filenames: false
